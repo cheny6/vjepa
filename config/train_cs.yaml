@@ -1,0 +1,46 @@
+# feeder
+train_feeder: feeder.ntu_feeder.Feeder_dual
+train_feeder_args:
+  data_path: data_gen/ntu/NTU60_CS.npz
+  temperal_padding_ratio: 3
+  shear_amplitude: 0.5
+  l_ratio: [0.3, 1]
+  window_size: 64
+  p_interval: [0.3, 1]
+  split: 'train'
+  stream: 'joint'
+
+# model
+model: net.gcn.Model
+model_args:
+  in_channels: 3
+  hidden_channels: 64 # 1/4 x channels of standard stgcn
+  hidden_dim: 256
+  num_class: 60
+  dropout: 0.5
+  graph_args:
+    layout: 'ntu-rgb+d'
+    strategy: 'spatial'
+  edge_importance_weighting: True
+
+# V-JEPA 2 parameters 
+moving_average_decay: 0.996
+spatial_mask_ratio: 0.15      
+temporal_mask_ratio: 0.15    
+predictor_hidden_dim: 512
+multi_scale: True
+min_spatial_ratio: 0.08      
+max_spatial_ratio: 0.25        
+num_joints: 25           
+num_frames: 64        
+
+# training
+batch_size: 90
+epochs: 630               
+workers: 8
+print_freq: 200
+l: 1
+
+## optim
+learning_rate: 8e-4
+weight_decay: 2e-5
